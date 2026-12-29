@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: nginx
-          image: ghcr.io/ashouriniafarzaneh/azure-devops-lab:6678ac9e5d4bb27cb61ca740457d9e7730abd25a
+          image: ghcr.io/ashouriniafarzaneh/azure-devops-lab:7be6a4646153371f0ef35565a59d851233a9b173
           ports:
             - containerPort: 80
           resources:
