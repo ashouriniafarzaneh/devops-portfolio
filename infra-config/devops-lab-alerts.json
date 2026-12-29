@@ -1,0 +1,41 @@
+{
+  "apiVersion": "monitoring.coreos.com/v1",
+  "kind": "PrometheusRule",
+  "metadata": {
+    "name": "devops-lab-alerts",
+    "namespace": "monitoring",
+    "labels": {
+      "release": "monitoring"
+    }
+  },
+  "spec": {
+    "groups": [
+      {
+        "name": "devops-lab.rules",
+        "rules": [
+          {
+            "alert": "WebsiteReplicasUnavailable",
+            "annotations": {
+              "summary": "Website replicas unavailable"
+            },
+            "expr": "kube_deployment_status_replicas_available{namespace=\"devops-lab\",deployment=\"demo-web\"}\n<\nkube_deployment_spec_replicas{namespace=\"devops-lab\",deployment=\"demo-web\"}\n",
+            "for": "1m",
+            "labels": {
+              "severity": "critical"
+            }
+          },
+          {
+            "alert": "WebsiteContainerRestart",
+            "annotations": {
+              "summary": "Website container restarted"
+            },
+            "expr": "increase(kube_pod_container_status_restarts_total{namespace=\"devops-lab\",pod=~\"demo-web-.*\"}[10m]) > 0\n",
+            "labels": {
+              "severity": "warning"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

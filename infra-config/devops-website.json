@@ -1,0 +1,27 @@
+{
+  "apiVersion": "argoproj.io/v1alpha1",
+  "kind": "Application",
+  "metadata": {
+    "name": "devops-website",
+    "namespace": "argocd",
+    "labels": {}
+  },
+  "spec": {
+    "destination": {
+      "namespace": "devops-lab",
+      "server": "https://kubernetes.default.svc"
+    },
+    "project": "default",
+    "source": {
+      "path": "k8s",
+      "repoURL": "https://github.com/ashouriniafarzaneh/devops-portfolio.git",
+      "targetRevision": "main"
+    },
+    "syncPolicy": {
+      "automated": {
+        "prune": false,
+        "selfHeal": true
+      }
+    }
+  }
+}
